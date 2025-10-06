@@ -1,0 +1,102 @@
+import random
+
+computers = ""
+
+def computers_move():
+ return random.choice(["rock", "paper", "scissors"])
+
+
+def choose_winner(player,computer): #winnerrr takkkes it alll
+ if player == computer:
+     return "Tie"
+ elif(
+     player == "paper" and computer == "rock" or 
+     player == "rock" and computer == "scissors" or 
+     player == "scissors" and computer == "paper" 
+     
+     ):
+     return "player"
+ else:
+     return "computer"
+
+ 
+def play_round():
+   while True:
+          
+    player = input("Choose your move!\n")
+    player = player.lower()
+    if player not in ["rock", "paper", "scissors"]:
+     print("Invalid move, try again\n")
+     continue
+    computer = computers_move()
+    winner = choose_winner(player,computer)
+    
+    print(f"Computer chose {computer}")
+
+    if winner == "Tie":
+        print("It's Tie!\n")
+    elif winner == "computer":
+        print("You lost!\n")
+    elif winner == "player":
+       print("You won!")
+    again = input("Do you wanna replay the game? Yes/No\n")
+    again = again.lower()
+    if again == "yes":
+      continue
+    elif again == "no":
+      print("have a great day!")
+      exit()
+      
+              
+def main():
+  print("""
+
+            
+    *******************************
+
+    Welcome to paper rock scissors!
+
+    *******************************
+            
+
+    """)
+  game = True
+  while game:
+   try:
+    secim = int(input("1)Start the game\n2)Quit the game\n"))
+   except ValueError:
+    if secim not in [1,2]:
+       print("Choose either 1 or 2")
+       continue
+   if secim == 1:
+    play_round()
+   elif secim == 2:
+        exit()
+      
+       
+
+
+
+
+
+
+
+
+main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
